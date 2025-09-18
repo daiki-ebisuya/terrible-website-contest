@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="./main.css">
+
+
+</head>
+
+<body>
+    <header class="flex flex-col items-center">
+        <h1>My Terrible Website</h1>
+
+    </header>
+    <main>
+        <section class="flex flex-col items-center">
+            <h2>About Me</h2>
+            <p>This is a paragraph about me. I love coding and creating websites.</p>
+            <button id="playButton"><img src="./asset/gif/IMG_0250.PNG" alt=""></button>
+
+            <script>
+                // DOMが読み込まれてから処理する
+                window.addEventListener("DOMContentLoaded", () => {
+                    const audio = new Audio("./asset/sound/3pzzYIsCbag.mp3");
+                    const button = document.getElementById("playButton");
+
+                    button.addEventListener("click", () => {
+                        audio.currentTime = 0; // 毎回頭から再生したいなら追加
+                        audio.play();
+                    });
+                });
+            </script>
+
+
+
+        </section>
+
+
+        <div id="specialContent">
+            <p class="text-[40px]">やるじゃない。by Alen</p>
+            <img id="specialImage" src="./asset/gif/alen.JPG" alt="Special Image">
+            <p>🎉 Congratulations! You stopped the proliferation!</p>
+        </div>
+
+        <h1>Stop Infinity mushroom enemies 🖼️</h1>
+        <button class="flex w-8 h-10" id="closeBtn">Stop Proliferation</button>
+
+        <script>
+            const sources = [
+                "./asset/gif/IMG_0250.PNG",
+                "./asset/gif/IMG_0250.PNG",
+                "./asset/gif/IMG_0250.PNG",
+                "./asset/gif/IMG_0250.PNG",
+                "https://placebear.com/200/200"
+            ];
+
+            function spawnImage() {
+                const img = document.createElement("img");
+                img.src = sources[Math.floor(Math.random() * sources.length)] + "?t=" + Date.now();
+                img.style.position = "absolute";
+                img.style.left = Math.random() * window.innerWidth + "px";
+                img.style.top = Math.random() * window.innerHeight + "px";
+                document.body.appendChild(img);
+            }
+
+            // auto generation every 500ms
+            let generator = setInterval(spawnImage, 500);
+
+            // 閉じるボタン押下回数カウンター
+            let closeCount = 0;
+            const maxClose = 7;
+
+            // 7回分のメッセージ配列
+            const messages = [
+                "Are you sure? 1times",
+                "Yoo bro, are you idiot? 2times",
+                "hold on! 3times",
+                "more more! 4times",
+                "One more! 5times",
+                ".............!!! 6times",
+                "Dooooon！！！！！！！ successfully stoped! "
+            ];
+
+            document.getElementById("closeBtn").addEventListener("click", () => {
+                if (closeCount < maxClose) {
+                    alert(messages[closeCount]);
+                    closeCount++;
+                }
+                if (closeCount === maxClose) {
+                    clearInterval(generator); // 7回目で画像生成を停止
+                    generator = null;
+                }
+            });
+
+
+            const specialContent = document.getElementById("specialContent");
+            const specialAudio = new Audio("./asset/sound/special.mp3");
+
+            document.getElementById("closeBtn").addEventListener("click", () => {
+                if (closeCount < maxClose) {
+                    alert(messages[closeCount]);
+                    closeCount++;
+                }
+
+                if (closeCount === maxClose) {
+                    clearInterval(generator);
+                    generator = null;
+
+                    // alert閉じた後にポップアップ表示
+                    setTimeout(() => {
+                        specialContent.style.display = "block";
+                        specialContent.classList.add("show");
+                        specialAudio.currentTime = 0;
+                        specialAudio.play();
+                    }, 100);
+                }
+            });
+        </script>
+
+
+
+
+
+    </main>
+
+</body>
+
+</html>
